@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engraphō — Hyeongjoon Joo</title>
+<meta name="description" content="Engraphō: 촬영 상황과 환경 정보를 바탕으로 이미지 스타일을 생성하는 멀티모달 AI 내장 카메라. Hyeongjoon Joo 포트폴리오.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="assets/fonts/Pretendard-Medium.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-SemiBold.subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-1-2880.webp" imagesrcset="assets/img/hero-1-1440.webp 1440w, assets/img/hero-1-2880.webp 2880w, assets/img/hero-1-3682.webp 3682w" imagesizes="max(100vw, 160vh)" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ───────────── Navigation (one header, two variants) ───────────── -->
+<header class="nav" id="nav" data-theme="hero">
+  <div class="nav__variant nav__variant--hero">
+    <a class="nav__name" href="#hero" data-goto="0">Hyeongjoon Joo</a>
+    <nav class="nav__links nav__links--hero" aria-label="표지 메뉴">
+      <a href="#background" data-goto-section="background" class="is-active">Overview</a>
+      <a href="#concept" data-goto-section="concept">Process</a>
+      <a href="#scenario" data-goto-section="scenario">Result</a>
+      <a href="#credits" data-goto="last">Credits</a>
+    </nav>
+  </div>
+  <div class="nav__variant nav__variant--main">
+    <a class="nav__logo" href="#hero" data-goto="0" aria-label="Engraphō — 처음으로"><svg aria-hidden="true" focusable="false" width="106" height="26.992" viewBox="0 0 106 26.992" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M85.5506 6.46813C88.7983 6.46813 91.1454 9.14272 91.1454 12.4996V20.3323H88.5254V12.5815C88.5254 10.48 86.9971 8.8698 85.0048 8.8698C83.0125 8.8698 81.5114 10.4527 81.5114 12.5815V20.3323H78.9187V0H81.5114V8.37855C82.5212 7.20501 83.995 6.46813 85.5506 6.46813Z" fill="currentColor"/><path d="M71.1367 6.44133C75.0394 6.44133 78.1779 9.60716 78.1779 13.4826C78.1779 17.358 75.0394 20.5238 71.1367 20.5238C69.3627 20.5238 67.7525 19.8688 66.5244 18.8045V26.992H63.9317V6.65966H66.5244V8.1607C67.7525 7.09633 69.3627 6.44133 71.1367 6.44133ZM71.0548 18.0676C73.5929 18.0676 75.5306 16.1026 75.5306 13.4826C75.5306 10.8626 73.5929 8.87029 71.0548 8.87029C68.544 8.87029 66.6063 10.8626 66.6063 13.4826C66.6063 16.1026 68.544 18.0676 71.0548 18.0676Z" fill="currentColor"/><path d="M60.3066 6.68659H62.8993V20.3324H60.3066V18.8314C59.0784 19.8958 57.4682 20.5508 55.6943 20.5508C51.7916 20.5508 48.653 17.3849 48.653 13.5095C48.653 9.63409 51.7916 6.46826 55.6943 6.46826C57.4682 6.46826 59.0784 7.12326 60.3066 8.18763V6.68659ZM55.7488 18.0945C58.287 18.0945 60.1974 16.1295 60.1974 13.5095C60.1974 10.8895 58.287 8.92451 55.7488 8.92451C53.238 8.92451 51.3003 10.8895 51.3003 13.5095C51.3003 16.1295 53.238 18.0945 55.7488 18.0945Z" fill="currentColor"/><path d="M47.9073 6.46826C48.726 6.46826 49.5175 6.6593 50.1998 7.04138L49.1777 9.45196C48.6298 8.90402 48.0165 8.86993 47.3615 8.86993C45.3692 8.86993 43.8681 10.4528 43.8681 12.5816V20.3324H41.2754V6.68659H43.8681V8.37868C44.8779 7.20513 46.3517 6.46826 47.9073 6.46826Z" fill="currentColor"/><path d="M37.7496 6.71352H40.3423V19.2131C40.2877 23.3069 36.849 26.1452 33.3011 26.1452C29.1254 26.1452 26.9967 23.225 26.5054 21.915L28.5796 20.8779C29.0163 22.0515 30.8448 23.7708 33.3011 23.7708C35.9756 23.7708 37.7223 21.3692 37.7769 19.2131H37.7496V18.8583C36.5215 19.9227 34.9113 20.5777 33.1373 20.5777C29.2346 20.5777 26.0961 17.4392 26.0961 13.5364C26.0961 9.66103 29.2346 6.49519 33.1373 6.49519C34.9113 6.49519 36.5215 7.15019 37.7496 8.21457V6.71352ZM33.2192 18.1487C35.73 18.1487 37.6677 16.1837 37.6677 13.5364C37.6677 10.9437 35.73 8.95144 33.2192 8.95144C30.6811 8.95144 28.7706 10.9437 28.7706 13.5364C28.7706 16.1837 30.6811 18.1487 33.2192 18.1487Z" fill="currentColor"/><path d="M19.9667 6.46826C23.2144 6.46826 25.5615 9.11555 25.5615 12.4724V20.3324H22.9142V12.5543C22.9142 10.4528 21.4131 8.86993 19.4208 8.86993C17.4286 8.86993 15.9275 10.4528 15.9275 12.5816V20.3324H13.3348V6.68659H15.9275V8.37868C16.9373 7.20513 18.4111 6.46826 19.9667 6.46826Z" fill="currentColor"/><path d="M12.5815 4.61127H2.59271V9.7694L11.1143 9.7689V12.3621H2.59271V17.7386H12.5815V20.3313H0V2.01856H12.5815V4.61127Z" fill="currentColor"/><circle cx="99.0138" cy="13.4759" r="6.98622" fill="currentColor"/><path d="M104.356 2.9279V5.11965L93.6714 5.11965V2.9279L104.356 2.9279Z" fill="currentColor"/></svg></a>
+    <nav class="nav__links" aria-label="섹션 메뉴">
+      <a href="#background" data-goto-section="background">Background</a>
+      <a href="#concept" data-goto-section="concept">Concept</a>
+      <a href="#scenario" data-goto-section="scenario">Scenario</a>
+      <a href="#feature" data-goto-section="feature">Feature</a>
+    </nav>
+  </div>
+</header>
+
+<main class="fp" id="fp">
+
+<!-- ═══════════════ 01 · Hero ═══════════════ -->
+<section class="screen screen--hero" id="hero" data-section="hero" data-nav="hero" aria-label="표지">
+  <div class="hero-slides" aria-hidden="true">
+    <img class="hero-slide is-current" src="assets/img/hero-1-2880.webp" srcset="assets/img/hero-1-1440.webp 1440w, assets/img/hero-1-2880.webp 2880w, assets/img/hero-1-3682.webp 3682w" sizes="max(100vw, 160vh)" width="1440" height="900" alt="" fetchpriority="high" decoding="async">
+    <img class="hero-slide" src="assets/img/hero-2-2374.webp" srcset="assets/img/hero-2-1440.webp 1440w, assets/img/hero-2-2374.webp 2374w" sizes="max(100vw, 160vh)" width="1440" height="900" alt="" loading="lazy" decoding="async">
+    <img class="hero-slide" src="assets/img/hero-3-2880.webp" srcset="assets/img/hero-3-1440.webp 1440w, assets/img/hero-3-2880.webp 2880w, assets/img/hero-3-3292.webp 3292w" sizes="max(100vw, 160vh)" width="1440" height="900" alt="" loading="lazy" decoding="async">
+    <img class="hero-slide" src="assets/img/hero-4-2880.webp" srcset="assets/img/hero-4-1440.webp 1440w, assets/img/hero-4-2880.webp 2880w, assets/img/hero-4-3176.webp 3176w" sizes="max(100vw, 160vh)" width="1440" height="900" alt="" loading="lazy" decoding="async">
+    <img class="hero-slide" src="assets/img/hero-5-2590.webp" srcset="assets/img/hero-5-1440.webp 1440w, assets/img/hero-5-2590.webp 2590w" sizes="max(100vw, 160vh)" width="1440" height="900" alt="" loading="lazy" decoding="async">
+    <img class="hero-slide" src="assets/img/hero-6-2880.webp" srcset="assets/img/hero-6-1440.webp 1440w, assets/img/hero-6-2880.webp 2880w, assets/img/hero-6-4012.webp 4012w" sizes="max(100vw, 160vh)" width="1440" height="900" alt="" loading="lazy" decoding="async">
+    <img class="hero-slide" src="assets/img/hero-7-2880.webp" srcset="assets/img/hero-7-1440.webp 1440w, assets/img/hero-7-2880.webp 2880w, assets/img/hero-7-3682.webp 3682w" sizes="max(100vw, 160vh)" width="1440" height="900" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="stage">
+    <h1 class="abs hero-logo" style="--x:612.34;--y:785;--w:215.31;--h:54.83">
+      <img src="assets/img/logo-engrapho.svg" alt="Engraphō" width="215" height="55">
+    </h1>
+  </div>
+</section>
+
+<!-- ═══════════════ 02 · Background ═══════════════ -->
+<section class="screen" id="background" data-section="background" data-nav="light" aria-label="Background 1">
+  <div class="stage">
+    <h2 class="ctext display" style="--y:316" data-reveal>GEN AI &amp;<br>PHOTOGRAPHY</h2>
+    <p class="ctext sub" style="--y:607" data-reveal>생성형 AI의 발달과 대중화는 사진과 그 경험에 어떤 영향을 끼쳤을까?</p>
+  </div>
+</section>
+
+<section class="screen" data-section="background" data-nav="light" aria-label="Background 2">
+  <div class="stage s-bg2">
+    <div class="abs media" style="--x:151;--y:178;--w:386;--h:474" data-reveal><img src="assets/img/bg2-trend-772.webp" srcset="assets/img/bg2-trend-386.webp 386w, assets/img/bg2-trend-772.webp 772w, assets/img/bg2-trend-1158.webp 1158w" sizes="(max-aspect-ratio: 6/5) 46vw, (max-width: 760px) 46vw, min(26.81vw, 42.89vh)" width="386" height="474" alt="생성형 AI 사진 스타일 트렌드 콘텐츠 예시" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:550;--y:140;--w:355;--h:474" data-reveal><img src="assets/img/bg2-summer-710.webp" srcset="assets/img/bg2-summer-355.webp 355w, assets/img/bg2-summer-710.webp 710w, assets/img/bg2-summer-1065.webp 1065w" sizes="(max-aspect-ratio: 6/5) 46vw, (max-width: 760px) 46vw, min(24.65vw, 39.44vh)" width="355" height="474" alt="프롬프트로 이미지 스타일을 편집하는 서비스 예시" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:918;--y:197;--w:371;--h:473" data-reveal><img src="assets/img/bg2-castle-681.webp" srcset="assets/img/bg2-castle-371.webp 371w, assets/img/bg2-castle-681.webp 681w" sizes="(max-aspect-ratio: 6/5) 46vw, (max-width: 760px) 46vw, min(25.76vw, 41.22vh)" width="371" height="473" alt="배경 인물을 지우는 AI 편집 기능 예시" loading="lazy" decoding="async"></div>
+    <div class="caption-block">
+      <h3 class="ctext title" style="--y:741" data-reveal>프롬프트를 이용한 이미지 보정 및 편집의 보편화</h3>
+      <p class="ctext body" style="--y:789;--tw:606" data-reveal>포토샵과 라이트룸과 같이 전문가를 타게팅해 나온 프로그램에 비하여, 더 친숙하고 접근성이 좋은<br class="d"> 자연어 프롬프팅을 이용해 이미지의 스타일을 자신이 원하는대로 편집하는 사례가 증가하고 있다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-section="background" data-nav="light" aria-label="Background 3">
+  <div class="stage s-bg3">
+    <div class="abs media" style="--x:395;--y:125;--w:697;--h:580" data-reveal><img src="assets/img/bg3-paper-1394.webp" srcset="assets/img/bg3-paper-697.webp 697w, assets/img/bg3-paper-1394.webp 1394w, assets/img/bg3-paper-1794.webp 1794w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(48.40vw, 77.44vh)" width="697" height="580" alt="논문 “I’m happy even though it’s not real”: GenAI Photo Editing as a Remembering Experience" loading="lazy" decoding="async"></div>
+    <div class="caption-block">
+      <h3 class="ctext title" style="--y:741" data-reveal>주관적 인상의 표현물로서의 사진 역할 강화</h3>
+      <p class="ctext body" style="--y:789;--tw:691" data-reveal>생성형 AI로 편집된 이미지가 객관적 사실과 달라지더라도 주관적 기억과 합응한다면 효능감을 제공하며,<br class="d"> ‘객관적 사실’의 기록 매체로서의 사진에서 ‘주관적 인상의 표현물’로, 사진의 역할이 변화하는 패러다임을 제시한다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-section="background" data-nav="light" aria-label="Background 4">
+  <div class="stage s-bg4">
+    <div class="abs media" style="--x:48;--y:218.19;--w:308;--h:463" data-reveal><img src="assets/img/bg4-monalisa-233.webp" srcset="assets/img/bg4-monalisa-233.webp 233w" sizes="(max-aspect-ratio: 6/5) 46vw, (max-width: 760px) 46vw, min(21.39vw, 34.22vh)" width="308" height="463" alt="레오나르도 다 빈치, 모나리자" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:368;--y:218.19;--w:439;--h:463" data-reveal><img src="assets/img/bg4-daguerre-474.webp" srcset="assets/img/bg4-daguerre-439.webp 439w, assets/img/bg4-daguerre-474.webp 474w" sizes="(max-aspect-ratio: 6/5) 46vw, (max-width: 760px) 46vw, min(30.49vw, 48.78vh)" width="439" height="463" alt="초기 은판 사진을 들고 있는 두 인물" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:817.2;--y:218;--w:574.8;--h:463.39" data-reveal><img src="assets/img/bg4-monet-1150.webp" srcset="assets/img/bg4-monet-575.webp 575w, assets/img/bg4-monet-1150.webp 1150w, assets/img/bg4-monet-1725.webp 1725w" sizes="(max-aspect-ratio: 6/5) 46vw, (max-width: 760px) 46vw, min(39.93vw, 63.89vh)" width="575" height="463" alt="클로드 모네, 인상, 해돋이" loading="lazy" decoding="async"></div>
+    <div class="caption-block">
+      <h3 class="ctext title title--27" style="--y:743" data-reveal>카메라의 발명이 사실주의에서 인상주의로의 패러다임 전환을 제시한 것처럼</h3>
+      <p class="ctext sub sub--24" style="--y:785" data-reveal>생성형 AI는 우리가 사진을 바라보는 시선을 바꾸고 있다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-section="background" data-nav="light" aria-label="Background 5">
+  <div class="stage s-bg5">
+    <div class="abs media" style="--x:724;--y:210;--w:628;--h:192" data-reveal><img src="assets/img/bg5-prompt-a-1247.webp" srcset="assets/img/bg5-prompt-a-628.webp 628w, assets/img/bg5-prompt-a-1247.webp 1247w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(43.61vw, 69.78vh)" width="628" height="192" alt="이미지 스타일 편집 프롬프트 예시" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:724;--y:426;--w:558;--h:165" data-reveal><img src="assets/img/bg5-prompt-b-1116.webp" srcset="assets/img/bg5-prompt-b-558.webp 558w, assets/img/bg5-prompt-b-1116.webp 1116w, assets/img/bg5-prompt-b-1154.webp 1154w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(38.75vw, 62.00vh)" width="558" height="165" alt="흐림 보정 프롬프트 예시" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:234;--y:450;--w:467;--h:212" data-reveal><img src="assets/img/bg5-prompt-c-886.webp" srcset="assets/img/bg5-prompt-c-467.webp 467w, assets/img/bg5-prompt-c-886.webp 886w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(32.43vw, 51.89vh)" width="467" height="212" alt="야간 플래시 스타일 프롬프트 예시" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:147;--y:335;--w:553;--h:93" data-reveal><img src="assets/img/bg5-prompt-d-1106.webp" srcset="assets/img/bg5-prompt-d-553.webp 553w, assets/img/bg5-prompt-d-1106.webp 1106w, assets/img/bg5-prompt-d-1150.webp 1150w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(38.40vw, 61.44vh)" width="553" height="93" alt="배경 인물 제거 프롬프트 예시" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="bg5-veil" aria-hidden="true"></div>
+  <div class="stage stage--over">
+    <p class="ctext statement" style="--y:736" data-reveal>그러나 그 방법은 여전히 <u>수동적</u>이고 <u>번거로우며</u>,<br class="d"> <u>촬영과 편집 흐름이 분절</u>된 텍스트 프롬프팅에 머물러 있다.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 03 · Concept ═══════════════ -->
+<section class="screen" id="concept" data-section="concept" data-nav="light" aria-label="Concept 1">
+  <div class="stage s-c1">
+    <h2 class="ctext display" style="--y:342" data-reveal>GEN AI &amp;<br>CAMERA</h2>
+    <p class="side side--l" style="--cx:261.5;--y:439" data-reveal>생성형 AI를 이용한 이미지 편집<br class="d"> 과정을 어떻게 통합할 수 있을까?</p>
+    <p class="side side--r" style="--cx:1170;--y:439" data-reveal>촬영 상황에서 사용자의 주관적<br class="d"> 인상을 어떻게 표현해줄 수 있을까?</p>
+  </div>
+</section>
+
+<section class="screen" data-section="concept" data-nav="light" aria-label="Concept 2">
+  <div class="stage s-c2">
+    <div class="abs media" style="--x:126;--y:213;--w:361;--h:453" data-reveal><img src="assets/img/c2-recipe-399.webp" srcset="assets/img/c2-recipe-361.webp 361w, assets/img/c2-recipe-399.webp 399w" sizes="(max-aspect-ratio: 6/5) 40vw, (max-width: 760px) 40vw, min(25.07vw, 40.11vh)" width="361" height="453" alt="후지필름 필름 시뮬레이션 레시피 예시" loading="lazy" decoding="async"></div>
+    <div class="abs media" style="--x:504;--y:213;--w:805;--h:453" data-reveal><img src="assets/img/c2-fuji-1610.webp" srcset="assets/img/c2-fuji-805.webp 805w, assets/img/c2-fuji-1610.webp 1610w, assets/img/c2-fuji-2415.webp 2415w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(55.90vw, 89.44vh)" width="805" height="453" alt="카메라에 내장된 필름 시뮬레이션 메뉴" loading="lazy" decoding="async"></div>
+    <div class="caption-block">
+      <h3 class="ctext title" style="--y:721" data-reveal>촬영과 편집 과정이 통합된 디바이스 경험 제공</h3>
+      <p class="ctext body" style="--y:771;--tw:606" data-reveal>시장에 출시되어있는 이미지 스타일 기능 내장 카메라처럼, 촬영과 동시에 이미지 보정본이<br class="d"> 저장되는 통합된 경험을 제공하면서 AI를 통해 그 과정을 단순화하고자 했다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-section="concept" data-nav="light" aria-label="Concept 3">
+  <div class="stage s-c3">
+    <figure class="abs media mood" style="--x:345;--y:147;--w:750;--h:520" data-reveal tabindex="0">
+      <img src="assets/img/c3-mood-1000.webp" srcset="assets/img/c3-mood-750.webp 750w, assets/img/c3-mood-1000.webp 1000w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(52.08vw, 83.33vh)" width="750" height="520" alt="어둡고 채도가 낮은 ‘눅눅한’ 분위기의 실내 이미지" loading="lazy" decoding="async">
+      <div class="mood__veil" aria-hidden="true"></div>
+      <figcaption class="mood__text">‘눅눅한 이미지’를 상상했을 때, 우리가 자연스럽게 짙은 어둠이 깔리며 채도가 낮은 사진을<br class="d"> 떠올리는 것처럼, 우리는 형용사로 표현되는 단어들을 시각적으로 해석한다.</figcaption>
+    </figure>
+    <div class="caption-block">
+      <h3 class="ctext title" style="--y:721" data-reveal>사용자가 느끼는 감성에 기반한 이미지 스타일링</h3>
+      <p class="ctext body" style="--y:771;--tw:606" data-reveal>촬영 당시에 사용자가 느끼는 감성을 이미지 스타일로 변환해<br class="d"> 제공할 수 있는 기능을 통해 주관적 인상을 표현하고자 했다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" data-section="concept" data-nav="light" data-steps="lines" aria-label="Concept 4">
+  <div class="stage s-c4">
+    <p class="ctext manifesto" style="--y:346">
+      <span class="line">촬영 상황과 환경에 대한 정보를 바탕으로</span>
+      <span class="line">이미지의 스타일을 생성함으로써</span>
+      <span class="line">사용자가 촬영 당시에 느낀 인상을 즉시 표현할 수 있는</span>
+      <span class="line">멀티모달 AI 내장 카메라</span>
+    </p>
+  </div>
+</section>
+
+<section class="screen screen--dark" data-section="concept" data-nav="dark" aria-label="Concept 5 — 영상">
+  <video class="fullvideo" data-autoplay muted playsinline preload="none" poster="assets/img/poster-concept-2880.webp">
+    <source src="assets/videos/concept-fullscreen.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section class="screen" data-section="concept" data-nav="light" aria-label="Concept 6 — 정투상도">
+  <div class="stage s-ortho">
+    <div class="abs ortho" style="--x:127;--y:88;--w:1186;--h:742" data-reveal>
+      <div class="ortho__viewport">
+        <ul class="ortho__track">
+          <li class="ortho__slide"><img src="assets/img/ortho-front-2372.webp" srcset="assets/img/ortho-front-1186.webp 1186w, assets/img/ortho-front-2372.webp 2372w, assets/img/ortho-front-3558.webp 3558w" sizes="(max-aspect-ratio: 6/5) 184vw, (max-width: 760px) 184vw, min(82.36vw, 131.78vh)" width="1186" height="742" alt="Engraphō 정면도 (Front)" loading="lazy" decoding="async"></li>
+          <li class="ortho__slide"><img src="assets/img/ortho-back-2372.webp" srcset="assets/img/ortho-back-1186.webp 1186w, assets/img/ortho-back-2372.webp 2372w, assets/img/ortho-back-3558.webp 3558w" sizes="(max-aspect-ratio: 6/5) 184vw, (max-width: 760px) 184vw, min(82.36vw, 131.78vh)" width="1186" height="742" alt="Engraphō 배면도 (Back)" loading="lazy" decoding="async"></li>
+          <li class="ortho__slide"><img src="assets/img/ortho-left-2372.webp" srcset="assets/img/ortho-left-1186.webp 1186w, assets/img/ortho-left-2372.webp 2372w, assets/img/ortho-left-3558.webp 3558w" sizes="(max-aspect-ratio: 6/5) 184vw, (max-width: 760px) 184vw, min(82.36vw, 131.78vh)" width="1186" height="742" alt="Engraphō 좌측면도 (Left)" loading="lazy" decoding="async"></li>
+          <li class="ortho__slide"><img src="assets/img/ortho-right-2372.webp" srcset="assets/img/ortho-right-1186.webp 1186w, assets/img/ortho-right-2372.webp 2372w, assets/img/ortho-right-3558.webp 3558w" sizes="(max-aspect-ratio: 6/5) 184vw, (max-width: 760px) 184vw, min(82.36vw, 131.78vh)" width="1186" height="742" alt="Engraphō 우측면도 (Right)" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
+    </div>
+    <button class="ortho__arrow ortho__arrow--prev" type="button" aria-label="이전 도면">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="ortho__arrow ortho__arrow--next" type="button" aria-label="다음 도면">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="ctext ortho__labels" style="--y:798" data-reveal aria-live="polite">
+      <span class="ortho__label is-current">Front</span>
+      <span class="ortho__label">Back</span>
+      <span class="ortho__label">Left</span>
+      <span class="ortho__label">Right</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 04 · Scenario ═══════════════ -->
+<section class="screen" id="scenario" data-section="scenario" data-nav="light" aria-label="Scenario">
+  <div class="stage s-scn">
+    <div class="abs media media--video" style="--x:137;--y:156;--w:1165;--h:656" data-reveal>
+      <video class="scenario-video" data-autoplay controls muted playsinline preload="none" poster="assets/img/poster-scenario-1918.webp">
+        <source src="assets/videos/scenario.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 05 · Feature ═══════════════ -->
+<section class="screen" id="feature" data-section="feature" data-nav="light" aria-label="Feature 1">
+  <div class="stage s-feat">
+    <div class="abs media media--video" style="--x:210;--y:138;--w:1020;--h:638" data-reveal>
+      <video data-autoplay muted playsinline preload="none" disablepictureinpicture poster="assets/img/poster-lever-2040.webp">
+        <source src="assets/videos/feature-lever.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal>1) 우측 레버를 내리면 환경 정보 수집을 시작한다.</p>
+  </div>
+</section>
+
+<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 2">
+  <div class="stage s-feat">
+    <div class="abs media media--video" style="--x:126;--y:140;--w:1188;--h:668" data-reveal>
+      <video data-autoplay muted playsinline preload="none" disablepictureinpicture poster="assets/img/poster-lens-1920.webp">
+        <source src="assets/videos/feature-lens.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal>2) 렌즈링을 돌리면 아웃포커싱을 넘어 배경 인물 제거까지 연결된다.</p>
+  </div>
+</section>
+
+<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 3">
+  <div class="stage s-feat">
+    <div class="abs media media--video" style="--x:126;--y:140;--w:1188;--h:668" data-reveal>
+      <video data-autoplay muted playsinline preload="none" disablepictureinpicture poster="assets/img/poster-dial-1920.webp">
+        <source src="assets/videos/feature-dial.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal>3) 다이얼에는 모터가 내장되어 있어 AI의 추천값에 따라 움직이며, 사람이 잡고 움직일 때에는 햅틱 피드백을 제공한다.</p>
+  </div>
+</section>
+
+<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 4">
+  <div class="stage s-feat">
+    <div class="abs media" style="--x:247;--y:141;--w:946;--h:631" data-reveal><img src="assets/img/f4-tilt-1892.webp" srcset="assets/img/f4-tilt-946.webp 946w, assets/img/f4-tilt-1892.webp 1892w, assets/img/f4-tilt-2838.webp 2838w" sizes="(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, min(65.69vw, 105.11vh)" width="946" height="631" alt="틸팅 디스플레이를 손으로 젖혀 조작하는 모습" loading="lazy" decoding="async"></div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal>4) 디스플레이는 틸팅이 가능하며, 다이얼과 화면을 동시에 보며 조작 가능하다.</p>
+  </div>
+</section>
+
+</main>
+
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
