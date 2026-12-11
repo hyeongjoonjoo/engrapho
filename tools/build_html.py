@@ -5,6 +5,7 @@ Expands
   {{POSTER:name}}                       -> poster="..." (≈2x still)
   {{PRELOAD:name}}                      -> <link rel=preload as=image imagesrcset>
   {{NAVLOGO}}                           -> inline SVG logo (fill=currentColor)
+  {{HEROLOGO}}                          -> inline hero wordmark (fill=currentColor)
 
 The site itself has no build step: index.html is committed as plain HTML. This
 script only saves typing srcset strings by hand.
@@ -34,6 +35,8 @@ def sizes(name, compact):
     if compact == "full":  # covers the viewport (16:10 crop)
         return "max(100vw, 160vh)"
     w = manifest[name]["slot"][0]
+    if compact == "gal":  # gallery columns scale with the page width
+        return f"{w / 14.4:.2f}vw"
     desk = f"min({w / 14.4:.2f}vw, {w / 9:.2f}vh)"
     return COMPACT.format(c=COMPACT_W[compact]) + desk
 
@@ -82,6 +85,11 @@ out = re.sub(r"\{\{IMG:([^}]*)\}\}", img, tpl)
 out = re.sub(r"\{\{POSTER:([^}]*)\}\}", poster, out)
 out = re.sub(r"\{\{PRELOAD:([^}]*)\}\}", preload, out)
 out = out.replace("{{NAVLOGO}}", navlogo)
+herologo = open(os.path.join(ROOT, IMG_DIR, "logo-engrapho.svg"), encoding="utf-8").read().strip()
+herologo = re.sub(r'fill="(black|white|#000000|#ffffff)"', 'fill="currentColor"', herologo)
+herologo = re.sub(r'\s+id="[^"]*"', "", herologo)
+herologo = herologo.replace("<svg ", '<svg role="img" aria-label="Engraphō" ', 1)
+out = out.replace("{{HEROLOGO}}", herologo)
 assert "{{" not in out, re.findall(r"\{\{[^}]*\}\}", out)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
 print("index.html written", len(out), "bytes")

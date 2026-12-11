@@ -2,9 +2,11 @@
  *  - full-page paging: one wheel gesture / swipe / key press = one screen
  *  - floating reveal of [data-reveal] elements when a screen becomes active
  *  - hero cross-fade slideshow
- *  - videos: play when their screen is entered, pause when left, no loop
+ *  - videos: play when their screen is entered, pause when left; Feature 1–3
+ *    loop, every other video stops on its last frame
  *  - Concept 4: one line per scroll step
- *  - orthographic carousel (arrows, drag / swipe, horizontal wheel, ← →)
+ *  - Gallery + footer: the last screen scrolls inside; scrolling up past its
+ *    top pages back
  */
 (() => {
   "use strict";
@@ -33,7 +35,6 @@
     fp.style.transform = `translate3d(0, ${-index * vh}px, 0)`;
     void fp.offsetHeight;
     fp.classList.remove("no-anim");
-    ortho && ortho.layout();
   }
 
   /* ---------- reveal order (stagger index per screen) ---------- */
@@ -108,6 +109,7 @@
     s.removeAttribute("inert");
     if (s === lines.screen) lines.enter(dir, instant);
     if (s.id === "hero") hero.start();
+    if (s === gallery.screen && dir === "down" && !instant) gallery.scroller.scrollTop = 0;
     // start videos once the page has (nearly) arrived
     setTimeout(() => {
       if (screens[index] === s) playVideos(s);
@@ -124,7 +126,7 @@
       setTimeout(() => {
         s.classList.remove("is-active");
         if (s === lines.screen) lines.reset();
-        if (s.querySelector(".mood")) s.querySelector(".mood").classList.remove("is-on");
+        s.querySelectorAll(".is-on").forEach((el) => el.classList.remove("is-on"));
       }, instant ? 0 : PAGE_MS)
     );
   }
@@ -144,18 +146,18 @@
   window.addEventListener(
     "wheel",
     (e) => {
-      e.preventDefault();
-      const ax = Math.abs(e.deltaX);
       const ay = Math.abs(e.deltaY);
-      if (ax > ay && screens[index] === ortho.screen) {
-        ortho.wheel(e.deltaX);
-        return;
+      if (screens[index] === gallery.screen && !locked) {
+        // native scrolling inside the gallery; page back only with a fresh
+        // upward gesture that starts at the very top (not on leftover inertia)
+        if (gallery.wheel(e)) return;
       }
+      e.preventDefault();
       if (locked) {
         armUnlock();
         return;
       }
-      if (ay < 4) return;
+      if (ay < 4 || Math.abs(e.deltaX) > ay) return;
       e.deltaY > 0 ? next() : prev();
     },
     { passive: false }
@@ -167,6 +169,7 @@
     const t = e.target;
     const inVideo = t && t.tagName === "VIDEO";
     const k = e.key;
+    if (screens[index] === gallery.screen && gallery.key(e)) return;
     if (k === "ArrowDown" || k === "PageDown" || (k === " " && !inVideo && !e.shiftKey)) {
       e.preventDefault();
       if (!locked) next();
@@ -179,9 +182,6 @@
     } else if (k === "End") {
       e.preventDefault();
       goTo(last);
-    } else if ((k === "ArrowLeft" || k === "ArrowRight") && screens[index] === ortho.screen && !inVideo) {
-      e.preventDefault();
-      ortho.go(k === "ArrowRight" ? 1 : -1);
     }
   });
 
@@ -191,14 +191,14 @@
     "touchstart",
     (e) => {
       const p = e.touches[0];
-      tStart = { x: p.clientX, y: p.clientY, t: Date.now() };
+      tStart = { x: p.clientX, y: p.clientY, t: Date.now(), top: gallery.scroller ? gallery.scroller.scrollTop : 0 };
     },
     { passive: true }
   );
   window.addEventListener(
     "touchmove",
     (e) => {
-      if (e.target.closest && e.target.closest("video[controls]")) return;
+      if (e.target.closest && e.target.closest("video[controls], .scroller")) return;
       e.preventDefault(); // no rubber-band scrolling of the page itself
     },
     { passive: false }
@@ -210,9 +210,14 @@
       const p = e.changedTouches[0];
       const dx = p.clientX - tStart.x;
       const dy = p.clientY - tStart.y;
+      const tStart_top = tStart.top;
       tStart = null;
       if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
       if (locked) return;
+      if (screens[index] === gallery.screen) {
+        if (dy > 0 && tStart_top <= 0) prev(); // pull down at the top → back
+        return;
+      }
       dy < 0 ? next() : prev();
     },
     { passive: true }
@@ -224,6 +229,7 @@
     if (!a) return;
     e.preventDefault();
     if (a.dataset.gotoSection) goTo(sectionFirst[a.dataset.gotoSection]);
+    else if (a.dataset.goto === "credits") gallery.toFooter();
     else goTo(a.dataset.goto === "last" ? last : +a.dataset.goto);
   });
 
@@ -261,7 +267,7 @@
     });
   }
   document.querySelectorAll("video").forEach((v) => {
-    v.loop = false;
+    v.loop = "loop" in v.dataset; // Feature 1–3 loop; the rest stop on the last frame
     // a missing file must not break anything: keep the poster
     const src = v.querySelector("source");
     if (src) src.addEventListener("error", () => (v.dataset.failed = "1"));
@@ -270,6 +276,9 @@
   /* ---------- hero dissolve ---------- */
   const hero = (() => {
     const slides = Array.from(document.querySelectorAll(".hero-slide"));
+    const tints = Array.from(document.querySelectorAll(".hero-tint"));
+    const logo = document.querySelector(".hero-logo");
+    const tones = logo ? (logo.dataset.tones || "").split(" ") : [];
     let cur = 0;
     let timer = 0;
     const HOLD = 3800;
@@ -282,6 +291,8 @@
         .then(() => {
           slides[cur].classList.remove("is-current");
           img.classList.add("is-current");
+          tints.forEach((t, i) => t.classList.toggle("is-current", i === nextI));
+          if (logo) logo.classList.toggle("is-light", tones[nextI] === "w");
           cur = nextI;
           timer = setTimeout(advance, HOLD);
         });
@@ -342,100 +353,80 @@
     };
   })();
 
-  /* ---------- Concept 3: tap to show the veil on touch screens ---------- */
-  const mood = document.querySelector(".mood");
-  if (mood && window.matchMedia("(hover: none)").matches) {
-    mood.addEventListener("click", () => mood.classList.toggle("is-on"));
+  /* ---------- Concept 3 / Scenario 2: tap shows the veil on touch screens ---------- */
+  if (window.matchMedia("(hover: none)").matches) {
+    document.querySelectorAll(".mood, .scn-panel").forEach((el) =>
+      el.addEventListener("click", () => el.classList.toggle("is-on"))
+    );
   }
 
-  /* ---------- orthographic carousel ---------- */
-  const ortho = (() => {
-    const screen = document.querySelector(".s-ortho") && document.querySelector(".s-ortho").closest(".screen");
-    if (!screen) return { screen: null, layout() {}, go() {}, wheel() {} };
-    const viewport = screen.querySelector(".ortho__viewport");
-    const slides = Array.from(screen.querySelectorAll(".ortho__slide"));
-    const labels = Array.from(screen.querySelectorAll(".ortho__label"));
-    const n = slides.length;
-    let pos = 0; // continuous position (may grow beyond n; wrapped when drawn)
-    let wheelAcc = 0;
-    let wheelLock = false;
+  /* ---------- Gallery: in-screen scrolling ---------- */
+  const gallery = (() => {
+    const screen = document.getElementById("gallery");
+    const scroller = screen && screen.querySelector(".scroller");
+    if (!scroller) return { screen: null, scroller: null, wheel: () => false, key: () => false, toFooter() {} };
+    let gestureTop = 0;
+    let lastWheel = 0;
 
-    const mod = (a, m) => ((a % m) + m) % m;
-    const compact = () => window.matchMedia("(max-aspect-ratio: 6/5), (max-width: 760px)").matches;
-    function spacing() {
-      const u = Math.min(window.innerWidth / 1440, vh / 900);
-      return compact() ? window.innerWidth * 0.62 : 560 * u;
-    }
-    function layout(p = pos) {
-      const sp = spacing();
-      slides.forEach((el, i) => {
-        let d = mod(i - p + n / 2, n) - n / 2; // shortest signed distance
-        const ad = Math.abs(d);
-        const scale = 1 - Math.min(ad, 1) * 0.3;
-        const op = ad <= 1 ? 1 - ad * 0.82 : Math.max(0, 0.18 * (2 - ad));
-        el.style.transform = `translate3d(${d * sp}px,0,0) scale(${scale})`;
-        el.style.opacity = op.toFixed(3);
-        el.style.zIndex = String(10 - Math.round(ad * 2));
-        el.setAttribute("aria-hidden", ad > 0.5 ? "true" : "false");
-      });
-      const cur = mod(Math.round(p), n);
-      labels.forEach((l, i) => l.classList.toggle("is-current", i === cur));
-    }
-    function go(dir) {
-      pos = Math.round(pos) + dir;
-      layout();
-    }
-
-    // drag / swipe
-    let drag = null;
-    viewport.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      drag = { x: e.clientX, y: e.clientY, start: pos, moved: false, id: e.pointerId };
-      viewport.setPointerCapture(e.pointerId);
-    });
-    viewport.addEventListener("pointermove", (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) < 6) return;
-      if (!drag.moved) {
-        drag.moved = true;
-        viewport.classList.add("is-dragging");
+    // returns true when the event is left to the browser (native scroll)
+    function wheel(e) {
+      if (!scroller.contains(e.target)) {
+        // e.g. the pointer is over the fixed nav: scroll the gallery by hand
+        if (e.deltaY < 0 && scroller.scrollTop <= 0) return false;
+        e.preventDefault();
+        scroller.scrollBy(0, e.deltaY);
+        return true;
       }
-      pos = drag.start - dx / spacing();
-      layout();
-    });
-    function endDrag(e) {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x;
-      viewport.classList.remove("is-dragging");
-      if (drag.moved) {
-        const th = Math.min(80, spacing() * 0.12);
-        pos = drag.start + (dx < -th ? 1 : dx > th ? -1 : 0);
-        layout();
-      }
-      drag = null;
+      const now = performance.now();
+      if (now - lastWheel > 220) gestureTop = scroller.scrollTop; // a new gesture
+      lastWheel = now;
+      if (e.deltaY < 0 && scroller.scrollTop <= 0) return gestureTop > 0; // page back only from a fresh gesture
+      return true;
     }
-    viewport.addEventListener("pointerup", endDrag);
-    viewport.addEventListener("pointercancel", endDrag);
-    // a horizontal swipe on touch must not also page vertically
-    viewport.addEventListener("touchend", (e) => e.stopPropagation(), { passive: true });
-
-    screen.querySelector(".ortho__arrow--prev").addEventListener("click", () => go(-1));
-    screen.querySelector(".ortho__arrow--next").addEventListener("click", () => go(1));
-
-    function wheel(dx) {
-      if (wheelLock) return;
-      wheelAcc += dx;
-      if (Math.abs(wheelAcc) > 40) {
-        go(wheelAcc > 0 ? 1 : -1);
-        wheelAcc = 0;
-        wheelLock = true;
-        setTimeout(() => (wheelLock = false), 750);
-      }
+    function key(e) {
+      const k = e.key;
+      const page = scroller.clientHeight * 0.85;
+      let by = 0;
+      if (k === "ArrowDown") by = 90;
+      else if (k === "PageDown" || (k === " " && !e.shiftKey)) by = page;
+      else if (k === "ArrowUp") by = -90;
+      else if (k === "PageUp" || (k === " " && e.shiftKey)) by = -page;
+      else if (k === "End") {
+        e.preventDefault();
+        scroller.scrollTo({ top: scroller.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+        return true;
+      } else return false;
+      if (by < 0 && scroller.scrollTop <= 0) return false; // let paging take it
+      e.preventDefault();
+      scroller.scrollBy({ top: by, behavior: reduceMotion ? "auto" : "smooth" });
+      return true;
+    }
+    function toFooter() {
+      const here = screens[index] === screen;
+      goTo(screens.indexOf(screen));
+      setTimeout(
+        () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" }),
+        here ? 0 : PAGE_MS * 0.9
+      );
     }
 
-    layout();
-    return { screen, layout, go, wheel };
+    // images float in as they scroll into view
+    const items = Array.from(scroller.querySelectorAll(".gal__item"));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-in");
+              io.unobserve(en.target);
+            }
+          }),
+        { root: scroller, rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+      );
+      items.forEach((el) => io.observe(el));
+    } else items.forEach((el) => el.classList.add("is-in"));
+
+    return { screen, scroller, wheel, key, toFooter };
   })();
 
   /* ---------- boot ---------- */
@@ -446,6 +437,7 @@
 
   const fromHash = location.hash.slice(1);
   const start = fromHash in sectionFirst ? sectionFirst[fromHash] : 0;
+  if (fromHash === "credits") requestAnimationFrame(() => gallery.toFooter());
   requestAnimationFrame(() => goTo(start, { instant: true, force: true }));
   window.engrapho = { goTo, get index() { return index; } }; // handy for debugging
 

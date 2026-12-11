@@ -27,7 +27,7 @@ JOBS = {
     "hero-4": ("h4/a", 1440, 900, "frame", (-209, -204, 1857, 1238)),
     "hero-5": ("h5/a", 1440, 900, "frame", (-459, -494, 2258, 1505)),
     "hero-6": ("h6/a", 1440, 900, "frame", (-30, -40, 1470, 980)),
-    "hero-7": ("h7/a", 1440, 900, "frame", (-131, -154, 1602, 1068)),
+    "hero-7": ("h7n/a", 1440, 900, "frame", (-193, -251, 1726, 1151)),
     # Background
     "bg2-trend": ("n8_82/a", 386, 474, "pos", (0, 0, 1.5029, 1.0)),
     "bg2-summer": ("n8_83/a", 355, 474, "cover", None),
@@ -49,13 +49,30 @@ JOBS = {
     "ortho-left": ("c_left/a", 1186, 742, "cover", None),
     "ortho-right": ("c_right/a", 1186, 742, "cover", None),
     # Feature still
-    "f4-tilt": ("n12_542/a", 946, 631, "cover", None),
+    "f4-tilt": ("tilt/a", 964, 642, "cover", None),
+    # Scenario 2 panels
+    "scn-feel": ("s_feel/a", 439, 695, "pos", (-0.7743, -0.0734, 2.5487, 1.0734)),
+    "scn-tune": ("g_105/a", 438, 695, "pos", (-0.7835, -0.0391, 2.5689, 1.0794)),
+    "scn-capture": ("g_100/a", 439, 695, "cover", None),
+    # Gallery (06 · Gallery masonry)
+    "gal-5556": ("g_5556/a", 573, 859, "cover", None),
+    "gal-5444": ("g_5444/a", 760, 506, "cover", None),
+    "gal-190": ("g_190/a", 760, 1006, "pos", (-0.5014, 0, 2.0029, 1.0)),
+    "gal-5449": ("g_5449/a", 573, 382, "cover", None),
+    "gal-112": ("g_112/a", 573, 382, "cover", None),
+    "gal-gem": ("g_gem/a", 760, 464, "cover", None),
+    "gal-156": ("g_156/a", 572, 850, "pos", (-0.6547, 0, 2.2296, 1.0)),
+    "gal-172": ("g_172/a", 760, 506, "cover", None),
+    "gal-100": ("g_100/a", 572, 536, "pos", (-0.2039, 0, 1.4079, 1.0)),
+    "gal-061": ("g_061/a", 760, 766, "pos", (-0.2893, -0.1863, 1.5785, 1.1871)),
+    "gal-105": ("g_105/a", 572, 566, "pos", (-0.2147, 0, 1.482, 1.0)),
+    "gal-152": ("g_152/a", 760, 856, "pos", (-0.3441, 0, 1.6881, 1.0)),
     # Video posters (first frame stills from Figma, shown until the video loads)
     "poster-concept": ("v_concept/a", 1440, 900, "cover", None),
     "poster-scenario": ("v_scenario/a", 1165, 656, "cover", None),
     "poster-lever": ("f1/a", 1020, 638, "cover", None),
-    "poster-lens": ("v_lens/a", 1188, 668, "cover", None),
-    "poster-dial": ("v_dial/a", 1188, 668, "cover", None),
+    "poster-lens": ("v_lens/a", 1262, 710, "cover", None),
+    "poster-dial": ("v_dial/a", 1262, 710, "cover", None),
 }
 
 

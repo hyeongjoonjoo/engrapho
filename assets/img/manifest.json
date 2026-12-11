@@ -134,8 +134,8 @@
    1440,
    900
   ],
-  "native": 3682,
-  "density": 2.56,
+  "native": 3417,
+  "density": 2.37,
   "alpha": false,
   "files": [
    {
@@ -147,8 +147,8 @@
     "file": "hero-7-2880.webp"
    },
    {
-    "w": 3682,
-    "file": "hero-7-3682.webp"
+    "w": 3417,
+    "file": "hero-7-3417.webp"
    }
   ]
  },
@@ -536,24 +536,369 @@
  },
  "f4-tilt": {
   "slot": [
-   946,
-   631
+   964,
+   642
   ],
-  "native": 4092,
-  "density": 4.33,
+  "native": 4096,
+  "density": 4.25,
   "alpha": false,
   "files": [
    {
-    "w": 946,
-    "file": "f4-tilt-946.webp"
+    "w": 964,
+    "file": "f4-tilt-964.webp"
    },
    {
-    "w": 1892,
-    "file": "f4-tilt-1892.webp"
+    "w": 1928,
+    "file": "f4-tilt-1928.webp"
    },
    {
-    "w": 2838,
-    "file": "f4-tilt-2838.webp"
+    "w": 2892,
+    "file": "f4-tilt-2892.webp"
+   }
+  ]
+ },
+ "scn-feel": {
+  "slot": [
+   439,
+   695
+  ],
+  "native": 1607,
+  "density": 3.66,
+  "alpha": false,
+  "files": [
+   {
+    "w": 439,
+    "file": "scn-feel-439.webp"
+   },
+   {
+    "w": 878,
+    "file": "scn-feel-878.webp"
+   },
+   {
+    "w": 1317,
+    "file": "scn-feel-1317.webp"
+   }
+  ]
+ },
+ "scn-tune": {
+  "slot": [
+   438,
+   695
+  ],
+  "native": 1595,
+  "density": 3.64,
+  "alpha": false,
+  "files": [
+   {
+    "w": 438,
+    "file": "scn-tune-438.webp"
+   },
+   {
+    "w": 876,
+    "file": "scn-tune-876.webp"
+   },
+   {
+    "w": 1314,
+    "file": "scn-tune-1314.webp"
+   }
+  ]
+ },
+ "scn-capture": {
+  "slot": [
+   439,
+   695
+  ],
+  "native": 1726,
+  "density": 3.93,
+  "alpha": false,
+  "files": [
+   {
+    "w": 439,
+    "file": "scn-capture-439.webp"
+   },
+   {
+    "w": 878,
+    "file": "scn-capture-878.webp"
+   },
+   {
+    "w": 1317,
+    "file": "scn-capture-1317.webp"
+   }
+  ]
+ },
+ "gal-5556": {
+  "slot": [
+   573,
+   859
+  ],
+  "native": 2693,
+  "density": 4.7,
+  "alpha": false,
+  "files": [
+   {
+    "w": 573,
+    "file": "gal-5556-573.webp"
+   },
+   {
+    "w": 1146,
+    "file": "gal-5556-1146.webp"
+   },
+   {
+    "w": 1719,
+    "file": "gal-5556-1719.webp"
+   }
+  ]
+ },
+ "gal-5444": {
+  "slot": [
+   760,
+   506
+  ],
+  "native": 4096,
+  "density": 5.39,
+  "alpha": false,
+  "files": [
+   {
+    "w": 760,
+    "file": "gal-5444-760.webp"
+   },
+   {
+    "w": 1520,
+    "file": "gal-5444-1520.webp"
+   },
+   {
+    "w": 2280,
+    "file": "gal-5444-2280.webp"
+   }
+  ]
+ },
+ "gal-190": {
+  "slot": [
+   760,
+   1006
+  ],
+  "native": 2045,
+  "density": 2.69,
+  "alpha": false,
+  "files": [
+   {
+    "w": 760,
+    "file": "gal-190-760.webp"
+   },
+   {
+    "w": 1520,
+    "file": "gal-190-1520.webp"
+   },
+   {
+    "w": 2045,
+    "file": "gal-190-2045.webp"
+   }
+  ]
+ },
+ "gal-5449": {
+  "slot": [
+   573,
+   382
+  ],
+  "native": 4096,
+  "density": 7.15,
+  "alpha": false,
+  "files": [
+   {
+    "w": 573,
+    "file": "gal-5449-573.webp"
+   },
+   {
+    "w": 1146,
+    "file": "gal-5449-1146.webp"
+   },
+   {
+    "w": 1719,
+    "file": "gal-5449-1719.webp"
+   }
+  ]
+ },
+ "gal-112": {
+  "slot": [
+   573,
+   382
+  ],
+  "native": 4096,
+  "density": 7.15,
+  "alpha": false,
+  "files": [
+   {
+    "w": 573,
+    "file": "gal-112-573.webp"
+   },
+   {
+    "w": 1146,
+    "file": "gal-112-1146.webp"
+   },
+   {
+    "w": 1719,
+    "file": "gal-112-1719.webp"
+   }
+  ]
+ },
+ "gal-gem": {
+  "slot": [
+   760,
+   464
+  ],
+  "native": 2592,
+  "density": 3.41,
+  "alpha": false,
+  "files": [
+   {
+    "w": 760,
+    "file": "gal-gem-760.webp"
+   },
+   {
+    "w": 1520,
+    "file": "gal-gem-1520.webp"
+   },
+   {
+    "w": 2280,
+    "file": "gal-gem-2280.webp"
+   }
+  ]
+ },
+ "gal-156": {
+  "slot": [
+   572,
+   850
+  ],
+  "native": 1837,
+  "density": 3.21,
+  "alpha": false,
+  "files": [
+   {
+    "w": 572,
+    "file": "gal-156-572.webp"
+   },
+   {
+    "w": 1144,
+    "file": "gal-156-1144.webp"
+   },
+   {
+    "w": 1716,
+    "file": "gal-156-1716.webp"
+   }
+  ]
+ },
+ "gal-172": {
+  "slot": [
+   760,
+   506
+  ],
+  "native": 4096,
+  "density": 5.39,
+  "alpha": false,
+  "files": [
+   {
+    "w": 760,
+    "file": "gal-172-760.webp"
+   },
+   {
+    "w": 1520,
+    "file": "gal-172-1520.webp"
+   },
+   {
+    "w": 2280,
+    "file": "gal-172-2280.webp"
+   }
+  ]
+ },
+ "gal-100": {
+  "slot": [
+   572,
+   536
+  ],
+  "native": 2910,
+  "density": 5.09,
+  "alpha": false,
+  "files": [
+   {
+    "w": 572,
+    "file": "gal-100-572.webp"
+   },
+   {
+    "w": 1144,
+    "file": "gal-100-1144.webp"
+   },
+   {
+    "w": 1716,
+    "file": "gal-100-1716.webp"
+   }
+  ]
+ },
+ "gal-061": {
+  "slot": [
+   760,
+   766
+  ],
+  "native": 2595,
+  "density": 3.41,
+  "alpha": false,
+  "files": [
+   {
+    "w": 760,
+    "file": "gal-061-760.webp"
+   },
+   {
+    "w": 1520,
+    "file": "gal-061-1520.webp"
+   },
+   {
+    "w": 2280,
+    "file": "gal-061-2280.webp"
+   }
+  ]
+ },
+ "gal-105": {
+  "slot": [
+   572,
+   566
+  ],
+  "native": 2764,
+  "density": 4.83,
+  "alpha": false,
+  "files": [
+   {
+    "w": 572,
+    "file": "gal-105-572.webp"
+   },
+   {
+    "w": 1144,
+    "file": "gal-105-1144.webp"
+   },
+   {
+    "w": 1716,
+    "file": "gal-105-1716.webp"
+   }
+  ]
+ },
+ "gal-152": {
+  "slot": [
+   760,
+   856
+  ],
+  "native": 2426,
+  "density": 3.19,
+  "alpha": false,
+  "files": [
+   {
+    "w": 760,
+    "file": "gal-152-760.webp"
+   },
+   {
+    "w": 1520,
+    "file": "gal-152-1520.webp"
+   },
+   {
+    "w": 2280,
+    "file": "gal-152-2280.webp"
    }
   ]
  },
@@ -624,16 +969,16 @@
  },
  "poster-lens": {
   "slot": [
-   1188,
-   668
+   1262,
+   710
   ],
   "native": 1920,
-  "density": 1.62,
+  "density": 1.52,
   "alpha": false,
   "files": [
    {
-    "w": 1188,
-    "file": "poster-lens-1188.webp"
+    "w": 1262,
+    "file": "poster-lens-1262.webp"
    },
    {
     "w": 1920,
@@ -643,16 +988,16 @@
  },
  "poster-dial": {
   "slot": [
-   1188,
-   668
+   1262,
+   710
   ],
   "native": 1920,
-  "density": 1.62,
+  "density": 1.52,
   "alpha": false,
   "files": [
    {
-    "w": 1188,
-    "file": "poster-dial-1188.webp"
+    "w": 1262,
+    "file": "poster-dial-1262.webp"
    },
    {
     "w": 1920,

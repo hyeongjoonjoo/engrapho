@@ -20,8 +20,8 @@
     <nav class="nav__links nav__links--hero" aria-label="표지 메뉴">
       <a href="#background" data-goto-section="background" class="is-active">Overview</a>
       <a href="#concept" data-goto-section="concept">Process</a>
-      <a href="#scenario" data-goto-section="scenario">Result</a>
-      <a href="#credits" data-goto="last">Credits</a>
+      <a href="#feature" data-goto-section="feature">Result</a>
+      <a href="#credits" data-goto="credits">Credits</a>
     </nav>
   </div>
   <div class="nav__variant nav__variant--main">
@@ -29,8 +29,9 @@
     <nav class="nav__links" aria-label="섹션 메뉴">
       <a href="#background" data-goto-section="background">Background</a>
       <a href="#concept" data-goto-section="concept">Concept</a>
-      <a href="#scenario" data-goto-section="scenario">Scenario</a>
       <a href="#feature" data-goto-section="feature">Feature</a>
+      <a href="#scenario" data-goto-section="scenario">Scenario</a>
+      <a href="#gallery" data-goto-section="gallery">Gallery</a>
     </nav>
   </div>
 </header>
@@ -48,9 +49,19 @@
     {{IMG:hero-6|hero-slide||full}}
     {{IMG:hero-7|hero-slide||full}}
   </div>
+  <!-- bottom blur band (Figma "Rectangle 34627949"); its tint and the logo colour follow the slide -->
+  <div class="hero-veil" aria-hidden="true">
+    <i class="hero-tint hero-tint--w is-current"></i>
+    <i class="hero-tint hero-tint--w"></i>
+    <i class="hero-tint hero-tint--w"></i>
+    <i class="hero-tint hero-tint--d hero-tint--low"></i>
+    <i class="hero-tint hero-tint--w"></i>
+    <i class="hero-tint hero-tint--w"></i>
+    <i class="hero-tint hero-tint--d0"></i>
+  </div>
   <div class="stage">
-    <h1 class="abs hero-logo" style="--x:612.34;--y:785;--w:215.31;--h:54.83">
-      <img src="assets/img/logo-engrapho.svg" alt="Engraphō" width="215" height="55">
+    <h1 class="abs hero-logo" style="--x:612.34;--y:798;--w:215.31;--h:54.83" data-tones="b b b w w b w">
+      {{HEROLOGO}}
     </h1>
   </div>
 </section>
@@ -70,7 +81,7 @@
     <div class="abs media" style="--x:918;--y:197;--w:371;--h:473" data-reveal>{{IMG:bg2-castle||배경 인물을 지우는 AI 편집 기능 예시|c3}}</div>
     <div class="caption-block">
       <h3 class="ctext title" style="--y:741" data-reveal>프롬프트를 이용한 이미지 보정 및 편집의 보편화</h3>
-      <p class="ctext body" style="--y:789;--tw:606" data-reveal>포토샵과 라이트룸과 같이 전문가를 타게팅해 나온 프로그램에 비하여, 더 친숙하고 접근성이 좋은<br class="d"> 자연어 프롬프팅을 이용해 이미지의 스타일을 자신이 원하는대로 편집하는 사례가 증가하고 있다.</p>
+      <p class="ctext body" style="--y:789;--tw:606" data-reveal>포토샵과 라이트룸과 같이 전문가를 타게팅해 나온 프로그램에 비하여, 더 친숙하고 접근성이 좋은<br class="d"> 자연어 프롬프팅을 이용해 이미지의 스타일을 자신이 원하는대로 편집하는 사례가 증가하고 있습니다.</p>
     </div>
   </div>
 </section>
@@ -80,7 +91,7 @@
     <div class="abs media" style="--x:395;--y:125;--w:697;--h:580" data-reveal>{{IMG:bg3-paper||논문 “I’m happy even though it’s not real”: GenAI Photo Editing as a Remembering Experience|c1}}</div>
     <div class="caption-block">
       <h3 class="ctext title" style="--y:741" data-reveal>주관적 인상의 표현물로서의 사진 역할 강화</h3>
-      <p class="ctext body" style="--y:789;--tw:691" data-reveal>생성형 AI로 편집된 이미지가 객관적 사실과 달라지더라도 주관적 기억과 합응한다면 효능감을 제공하며,<br class="d"> ‘객관적 사실’의 기록 매체로서의 사진에서 ‘주관적 인상의 표현물’로, 사진의 역할이 변화하는 패러다임을 제시한다.</p>
+      <p class="ctext body" style="--y:789;--tw:733" data-reveal>생성형 AI로 편집된 이미지가 객관적 사실과 달라지더라도 주관적 기억과 합응한다면 효능감을 제공하며,<br class="d"> ‘객관적 사실’의 기록 매체로서의 사진에서 ‘주관적 인상의 표현물’로, 사진의 역할이 변화하는 패러다임이 등장하고 있습니다.</p>
     </div>
   </div>
 </section>
@@ -91,8 +102,8 @@
     <div class="abs media" style="--x:368;--y:218.19;--w:439;--h:463" data-reveal>{{IMG:bg4-daguerre||초기 은판 사진을 들고 있는 두 인물|c3}}</div>
     <div class="abs media" style="--x:817.2;--y:218;--w:574.8;--h:463.39" data-reveal>{{IMG:bg4-monet||클로드 모네, 인상, 해돋이|c3}}</div>
     <div class="caption-block">
-      <h3 class="ctext title title--27" style="--y:743" data-reveal>카메라의 발명이 사실주의에서 인상주의로의 패러다임 전환을 제시한 것처럼</h3>
-      <p class="ctext sub sub--24" style="--y:785" data-reveal>생성형 AI는 우리가 사진을 바라보는 시선을 바꾸고 있다.</p>
+      <h3 class="ctext title title--20" style="--y:743" data-reveal>카메라의 발명이 사실주의에서 인상주의로의 패러다임 전환을 제시한 것처럼</h3>
+      <p class="ctext body" style="--y:773" data-reveal>생성형 AI는 우리가 사진을 바라보는 시선을 바꾸고 있습니다.</p>
     </div>
   </div>
 </section>
@@ -106,7 +117,7 @@
   </div>
   <div class="bg5-veil" aria-hidden="true"></div>
   <div class="stage stage--over">
-    <p class="ctext statement" style="--y:736" data-reveal>그러나 그 방법은 여전히 <u>수동적</u>이고 <u>번거로우며</u>,<br class="d"> <u>촬영과 편집 흐름이 분절</u>된 텍스트 프롬프팅에 머물러 있다.</p>
+    <p class="ctext statement" style="--y:736" data-reveal>그러나 그 방법은 여전히 <u>수동적</u>이고 <u>번거로우며</u>,<br class="d"> <u>촬영과 편집 흐름이 분절</u>된 텍스트 프롬프팅에 머물러 있습니다.</p>
   </div>
 </section>
 
@@ -125,7 +136,7 @@
     <div class="abs media" style="--x:504;--y:213;--w:805;--h:453" data-reveal>{{IMG:c2-fuji||카메라에 내장된 필름 시뮬레이션 메뉴|c2b}}</div>
     <div class="caption-block">
       <h3 class="ctext title" style="--y:721" data-reveal>촬영과 편집 과정이 통합된 디바이스 경험 제공</h3>
-      <p class="ctext body" style="--y:771;--tw:606" data-reveal>시장에 출시되어있는 이미지 스타일 기능 내장 카메라처럼, 촬영과 동시에 이미지 보정본이<br class="d"> 저장되는 통합된 경험을 제공하면서 AI를 통해 그 과정을 단순화하고자 했다.</p>
+      <p class="ctext body" style="--y:771;--tw:606" data-reveal>시장에 출시되어있는 이미지 스타일 기능 내장 카메라처럼, 촬영과 동시에 이미지 보정본이<br class="d"> 저장되는 통합된 경험을 제공하면서 AI를 통해 그 과정을 단순화하고자 했습니다.</p>
     </div>
   </div>
 </section>
@@ -135,18 +146,19 @@
     <figure class="abs media mood" style="--x:345;--y:147;--w:750;--h:520" data-reveal tabindex="0">
       {{IMG:c3-mood||어둡고 채도가 낮은 ‘눅눅한’ 분위기의 실내 이미지|c1}}
       <div class="mood__veil" aria-hidden="true"></div>
-      <figcaption class="mood__text">‘눅눅한 이미지’를 상상했을 때, 우리가 자연스럽게 짙은 어둠이 깔리며 채도가 낮은 사진을<br class="d"> 떠올리는 것처럼, 우리는 형용사로 표현되는 단어들을 시각적으로 해석한다.</figcaption>
+      <figcaption class="mood__text">‘눅눅한 이미지’를 상상했을 때, 우리가 자연스럽게 짙은 어둠이 깔리며 채도가 낮은 사진을<br class="d"> 떠올리는 것처럼, 우리는 형용사로 표현되는 단어들을 시각적으로 해석하는 능력을 갖췄습니다.</figcaption>
     </figure>
     <div class="caption-block">
       <h3 class="ctext title" style="--y:721" data-reveal>사용자가 느끼는 감성에 기반한 이미지 스타일링</h3>
-      <p class="ctext body" style="--y:771;--tw:606" data-reveal>촬영 당시에 사용자가 느끼는 감성을 이미지 스타일로 변환해<br class="d"> 제공할 수 있는 기능을 통해 주관적 인상을 표현하고자 했다.</p>
+      <p class="ctext body" style="--y:771;--tw:606" data-reveal>촬영 당시에 사용자가 느끼는 감성을 이미지 스타일로 변환해<br class="d"> 제공할 수 있는 기능을 통해 주관적 인상을 표현하고자 했습니다.</p>
     </div>
   </div>
 </section>
 
 <section class="screen" data-section="concept" data-nav="light" data-steps="lines" aria-label="Concept 4">
   <div class="stage s-c4">
-    <p class="ctext manifesto" style="--y:346">
+    <p class="ctext eyebrow" style="--y:300" data-reveal>Concept Definition</p>
+    <p class="ctext manifesto" style="--y:352">
       <span class="line">촬영 상황과 환경에 대한 정보를 바탕으로</span>
       <span class="line">이미지의 스타일을 생성함으로써</span>
       <span class="line">사용자가 촬영 당시에 느낀 인상을 즉시 표현할 수 있는</span>
@@ -161,34 +173,76 @@
   </video>
 </section>
 
-<section class="screen" data-section="concept" data-nav="light" aria-label="Concept 6 — 정투상도">
+<section class="screen" data-section="concept" data-nav="light" aria-label="Concept — 정투상도 Front">
   <div class="stage s-ortho">
-    <div class="abs ortho" style="--x:127;--y:88;--w:1186;--h:742" data-reveal>
-      <div class="ortho__viewport">
-        <ul class="ortho__track">
-          <li class="ortho__slide">{{IMG:ortho-front||Engraphō 정면도 (Front)|c1z}}</li>
-          <li class="ortho__slide">{{IMG:ortho-back||Engraphō 배면도 (Back)|c1z}}</li>
-          <li class="ortho__slide">{{IMG:ortho-left||Engraphō 좌측면도 (Left)|c1z}}</li>
-          <li class="ortho__slide">{{IMG:ortho-right||Engraphō 우측면도 (Right)|c1z}}</li>
-        </ul>
-      </div>
-    </div>
-    <button class="ortho__arrow ortho__arrow--prev" type="button" aria-label="이전 도면">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <button class="ortho__arrow ortho__arrow--next" type="button" aria-label="다음 도면">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-    <div class="ctext ortho__labels" style="--y:798" data-reveal aria-live="polite">
-      <span class="ortho__label is-current">Front</span>
-      <span class="ortho__label">Back</span>
-      <span class="ortho__label">Left</span>
-      <span class="ortho__label">Right</span>
-    </div>
+    <div class="abs media media--plain" style="--x:127;--y:88;--w:1186;--h:742" data-reveal>{{IMG:ortho-front||Engraphō 정면도 (Front)|c1z}}</div>
+    <p class="ctext ortho-label" style="--y:798" data-reveal>Front</p>
   </div>
 </section>
 
-<!-- ═══════════════ 04 · Scenario ═══════════════ -->
+<section class="screen" data-section="concept" data-nav="light" aria-label="Concept — 정투상도 Back">
+  <div class="stage s-ortho">
+    <div class="abs media media--plain" style="--x:127;--y:88;--w:1186;--h:742" data-reveal>{{IMG:ortho-back||Engraphō 배면도 (Back)|c1z}}</div>
+    <p class="ctext ortho-label" style="--y:798" data-reveal>Back</p>
+  </div>
+</section>
+
+<section class="screen" data-section="concept" data-nav="light" aria-label="Concept — 정투상도 Left">
+  <div class="stage s-ortho">
+    <div class="abs media media--plain" style="--x:127;--y:88;--w:1186;--h:742" data-reveal>{{IMG:ortho-left||Engraphō 좌측면도 (Left)|c1z}}</div>
+    <p class="ctext ortho-label" style="--y:798" data-reveal>Left</p>
+  </div>
+</section>
+
+<section class="screen" data-section="concept" data-nav="light" aria-label="Concept — 정투상도 Right">
+  <div class="stage s-ortho">
+    <div class="abs media media--plain" style="--x:127;--y:88;--w:1186;--h:742" data-reveal>{{IMG:ortho-right||Engraphō 우측면도 (Right)|c1z}}</div>
+    <p class="ctext ortho-label" style="--y:798" data-reveal>Right</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 04 · Feature ═══════════════ -->
+<section class="screen" id="feature" data-section="feature" data-nav="light" aria-label="Feature 1">
+  <div class="stage s-feat">
+    <div class="abs media media--video" style="--x:210;--y:138;--w:1020;--h:638" data-reveal>
+      <video data-autoplay data-loop loop muted playsinline preload="none" disablepictureinpicture {{POSTER:poster-lever}}>
+        <source src="assets/videos/feature-lever.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal><span class="feat-num">1</span>우측 레버를 내리면 이미지 스타일링을 위한 환경 정보 수집을 시작합니다.</p>
+  </div>
+</section>
+
+<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 2">
+  <div class="stage s-feat">
+    <div class="abs media media--video" style="--x:89;--y:98;--w:1262;--h:710" data-reveal>
+      <video data-autoplay data-loop loop muted playsinline preload="none" disablepictureinpicture {{POSTER:poster-lens}}>
+        <source src="assets/videos/feature-lens.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal><span class="feat-num">2</span>렌즈링을 돌리면 아웃포커싱을 넘어 배경 인물 제거까지 기능합니다.</p>
+  </div>
+</section>
+
+<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 3">
+  <div class="stage s-feat">
+    <div class="abs media media--video" style="--x:89;--y:98;--w:1262;--h:710" data-reveal>
+      <video data-autoplay data-loop loop muted playsinline preload="none" disablepictureinpicture {{POSTER:poster-dial}}>
+        <source src="assets/videos/feature-dial.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal><span class="feat-num">3</span>다이얼에는 모터가 내장되어 있어 AI의 추천값에 따라 움직이며, 사람이 잡고 움직일 때에는 햅틱 피드백을 제공합니다.</p>
+  </div>
+</section>
+
+<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 4">
+  <div class="stage s-feat">
+    <div class="abs media" style="--x:238;--y:128;--w:964;--h:642" data-reveal>{{IMG:f4-tilt||틸팅 디스플레이를 손으로 젖혀 조작하는 모습|c1}}</div>
+    <p class="ctext feat-cap" style="--y:825" data-reveal><span class="feat-num">4</span>디스플레이는 틸팅이 가능하며, 다이얼과 화면을 동시에 보며 조작할 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 05 · Scenario ═══════════════ -->
 <section class="screen" id="scenario" data-section="scenario" data-nav="light" aria-label="Scenario">
   <div class="stage s-scn">
     <div class="abs media media--video" style="--x:137;--y:156;--w:1165;--h:656" data-reveal>
@@ -199,44 +253,63 @@
   </div>
 </section>
 
-<!-- ═══════════════ 05 · Feature ═══════════════ -->
-<section class="screen" id="feature" data-section="feature" data-nav="light" aria-label="Feature 1">
-  <div class="stage s-feat">
-    <div class="abs media media--video" style="--x:210;--y:138;--w:1020;--h:638" data-reveal>
-      <video data-autoplay muted playsinline preload="none" disablepictureinpicture {{POSTER:poster-lever}}>
-        <source src="assets/videos/feature-lever.mp4" type="video/mp4">
-      </video>
-    </div>
-    <p class="ctext feat-cap" style="--y:825" data-reveal>1) 우측 레버를 내리면 환경 정보 수집을 시작한다.</p>
+<section class="screen" data-section="scenario" data-nav="light" aria-label="Scenario — Feel, Tune, Capture">
+  <div class="stage s-scn2">
+    <figure class="abs media scn-panel" style="--x:48;--y:157;--w:439;--h:695" data-reveal tabindex="0">
+      {{IMG:scn-feel||도시의 강변에서 Engraphō를 손에 든 사용자|c1}}
+      <div class="veil" aria-hidden="true"></div>
+      <figcaption class="scn-panel__text">
+        <strong class="scn-panel__title">Feel</strong>
+        <span class="scn-panel__body">주머니에도 들어가는 컴팩트한 사이즈로,<br class="d"> 언제 어디에서든 기록으로 남기고 싶은 순간을<br class="d"> 포착할 수 있습니다.</span>
+      </figcaption>
+    </figure>
+    <figure class="abs media scn-panel" style="--x:501;--y:157;--w:438;--h:695" data-reveal tabindex="0">
+      {{IMG:scn-tune||다이얼을 돌려 파라미터를 조정하는 손|c1}}
+      <div class="veil" aria-hidden="true"></div>
+      <figcaption class="scn-panel__text">
+        <strong class="scn-panel__title">Tune</strong>
+        <span class="scn-panel__body">단순히 AI가 자동으로 보정한 값을 수동적으로<br class="d"> 적용시키는 것을 넘어, 사용자가 직접 파라미터를<br class="d"> 조작해 맞출 수 있습니다.</span>
+      </figcaption>
+    </figure>
+    <figure class="abs media scn-panel" style="--x:953;--y:157;--w:439;--h:695" data-reveal tabindex="0">
+      {{IMG:scn-capture||셔터 버튼을 누르려는 손과 Engraphō|c1}}
+      <div class="veil" aria-hidden="true"></div>
+      <figcaption class="scn-panel__text">
+        <strong class="scn-panel__title">Capture</strong>
+        <span class="scn-panel__body">파라미터 튠을 마치고, 그 결과가 충분히 자신의<br class="d"> 인상과 합응한다면, 전면에 위치한 셔터 버튼을<br class="d"> 눌러 저장하고, 폰에서 확인할 수 있습니다.</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 2">
-  <div class="stage s-feat">
-    <div class="abs media media--video" style="--x:126;--y:140;--w:1188;--h:668" data-reveal>
-      <video data-autoplay muted playsinline preload="none" disablepictureinpicture {{POSTER:poster-lens}}>
-        <source src="assets/videos/feature-lens.mp4" type="video/mp4">
-      </video>
+<!-- ═══════════════ 06 · Gallery + Footer (scrolls inside one screen) ═══════════════ -->
+<section class="screen screen--scroll" id="gallery" data-section="gallery" data-nav="light" aria-label="Gallery">
+  <div class="scroller" tabindex="-1">
+    <div class="gal">
+      <div class="gal__col gal__col--l">
+      <div class="gal__item" style="--w:573;--h:859">{{IMG:gal-5556||야경을 배경으로 Engraphō를 든 손|gal}}</div>
+      <div class="gal__item" style="--w:573;--h:382">{{IMG:gal-5449||강변 야경 앞에서 카메라를 든 사람|gal}}</div>
+      <div class="gal__item" style="--w:573;--h:382">{{IMG:gal-112||Engraphō를 쥔 손과 셔츠|gal}}</div>
+      <div class="gal__item" style="--w:572;--h:850">{{IMG:gal-156||하얀 배경에서 Engraphō를 들어 올린 손|gal}}</div>
+      <div class="gal__item" style="--w:572;--h:536">{{IMG:gal-100||Engraphō를 양손으로 잡은 모습|gal}}</div>
+      <div class="gal__item" style="--w:572;--h:566">{{IMG:gal-105||다이얼을 조작하는 손|gal}}</div>
+      </div>
+      <div class="gal__col gal__col--r">
+      <div class="gal__item" style="--w:760;--h:506">{{IMG:gal-5444||강변 산책로에 서 있는 사람|gal}}</div>
+      <div class="gal__item" style="--w:760;--h:1006">{{IMG:gal-190||셔츠 차림의 사람이 Engraphō를 들고 선 모습|gal}}</div>
+      <div class="gal__item" style="--w:760;--h:464">{{IMG:gal-gem||Engraphō를 쥔 손 클로즈업|gal}}</div>
+      <div class="gal__item" style="--w:760;--h:506">{{IMG:gal-172||틸팅 디스플레이를 조작하는 손|gal}}</div>
+      <div class="gal__item" style="--w:760;--h:766">{{IMG:gal-061||Engraphō를 가슴 앞에서 잡은 모습|gal}}</div>
+      <div class="gal__item" style="--w:760;--h:856">{{IMG:gal-152||하얀 배경에서 Engraphō를 쥔 손|gal}}</div>
+      </div>
     </div>
-    <p class="ctext feat-cap" style="--y:825" data-reveal>2) 렌즈링을 돌리면 아웃포커싱을 넘어 배경 인물 제거까지 연결된다.</p>
-  </div>
-</section>
-
-<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 3">
-  <div class="stage s-feat">
-    <div class="abs media media--video" style="--x:126;--y:140;--w:1188;--h:668" data-reveal>
-      <video data-autoplay muted playsinline preload="none" disablepictureinpicture {{POSTER:poster-dial}}>
-        <source src="assets/videos/feature-dial.mp4" type="video/mp4">
-      </video>
-    </div>
-    <p class="ctext feat-cap" style="--y:825" data-reveal>3) 다이얼에는 모터가 내장되어 있어 AI의 추천값에 따라 움직이며, 사람이 잡고 움직일 때에는 햅틱 피드백을 제공한다.</p>
-  </div>
-</section>
-
-<section class="screen" data-section="feature" data-nav="light" aria-label="Feature 4">
-  <div class="stage s-feat">
-    <div class="abs media" style="--x:247;--y:141;--w:946;--h:631" data-reveal>{{IMG:f4-tilt||틸팅 디스플레이를 손으로 젖혀 조작하는 모습|c1}}</div>
-    <p class="ctext feat-cap" style="--y:825" data-reveal>4) 디스플레이는 틸팅이 가능하며, 다이얼과 화면을 동시에 보며 조작 가능하다.</p>
+    <footer class="footer" id="credits">
+      <p class="footer__credit"><span>Designed / Photography / Videography by</span><strong>Hyeongjoon Joo</strong></p>
+      <div class="footer__links">
+        <p><span>Instagram</span><a href="https://www.instagram.com/archive_129/" target="_blank" rel="noopener">@<u>archive_129</u></a></p>
+        <p><span>E-Mail</span><a href="mailto:hyeongjoonjoo@gmail.com">hyeongjoonjoo@gmail.com</a></p>
+      </div>
+    </footer>
   </div>
 </section>
 
