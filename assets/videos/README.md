@@ -1,4 +1,4 @@
-Put the original video files here (H.264 MP4). The site already points at these names:
+Videos exported from the Figma file (one play each, 1920px wide, H.264). To swap in a different original, replace the file with the same name:
 
 | file                     | Figma layer                        | node-id | screen                         |
 |--------------------------|------------------------------------|---------|--------------------------------|
