@@ -240,22 +240,42 @@
     document.scrollingElement.scrollTop = 0;
   });
 
-  /* ---------- videos ---------- */
+  /* ---------- videos ----------
+   * Some browsers (Safari above all) refuse or drop a play() made while the
+   * screen is still sliding in, before data has arrived, or in power-saving
+   * modes. So a video that should be playing keeps a "wanted" flag and is
+   * started again when data arrives, a little later, or on the next tap / key. */
+  const wanted = new Set();
+  function startVideo(v) {
+    if (!wanted.has(v) || !v.paused || v.dataset.failed) return;
+    if (v.ended && !v.loop) return; // stay on the last frame
+    v.muted = v.dataset.unmuted ? v.muted : true; // autoplay needs muted; controls can unmute
+    v.setAttribute("muted", "");
+    if (v.preload !== "auto") v.preload = "auto";
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  }
   function playVideos(s) {
     s.querySelectorAll("video[data-autoplay]").forEach((v) => {
-      if (v.ended || v.dataset.failed) return; // stay on the last frame
-      if (!v.dataset.started) v.muted = true; // autoplay policy; controls can unmute
-      v.dataset.started = "1";
-      if (v.preload !== "auto") v.preload = "auto";
-      const p = v.play();
-      if (p && p.catch) p.catch(() => {});
+      if (v.ended && !v.loop) return; // already played to the end: keep the last frame
+      wanted.add(v);
+      startVideo(v);
     });
+    // retry while the page settles (after the slide, after the float-in)
+    [PAGE_MS * 0.5, PAGE_MS * 1.3, PAGE_MS * 2.5].forEach((ms) =>
+      setTimeout(() => s.querySelectorAll("video[data-autoplay]").forEach(startVideo), ms)
+    );
   }
   function pauseVideos(s) {
     s.querySelectorAll("video").forEach((v) => {
+      wanted.delete(v);
       if (!v.paused) v.pause();
     });
   }
+  // last resort: the first user gesture starts whatever should be playing
+  ["pointerdown", "touchend", "keydown", "click"].forEach((type) =>
+    window.addEventListener(type, () => wanted.forEach(startVideo), { passive: true, capture: true })
+  );
   // buffer the neighbours of the current screen
   function warmVideos() {
     [index - 1, index + 1].forEach((i) => {
@@ -268,6 +288,20 @@
   }
   document.querySelectorAll("video").forEach((v) => {
     v.loop = "loop" in v.dataset; // Feature 1–3 loop; the rest stop on the last frame
+    ["loadeddata", "canplay"].forEach((t) => v.addEventListener(t, () => startVideo(v)));
+    // the video with controls: once it plays, the viewer is in charge (may pause on purpose)
+    if (v.controls) v.addEventListener("playing", () => wanted.delete(v));
+    // embedded ones: if the browser pauses one while its screen is showing, start it again
+    else v.addEventListener("pause", () => setTimeout(() => startVideo(v), 300));
+    v.addEventListener("volumechange", () => { if (!v.muted) v.dataset.unmuted = "1"; });
+    // belt and braces for looping: restart if a browser ignores loop
+    v.addEventListener("ended", () => {
+      if (v.loop && screens[index].contains(v)) {
+        v.currentTime = 0;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    });
     // a missing file must not break anything: keep the poster
     const src = v.querySelector("source");
     if (src) src.addEventListener("error", () => (v.dataset.failed = "1"));
